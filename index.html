@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Nay 💚</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF1DD;
+    --cream2:#F3E3C0;
+    --cream-deep:#E9D5A6;
+    --green:#74A87F;
+    --green-dark:#3F6B4A;
+    --green-light:#C7E3CB;
+    --pink:#F6A8C9;
+    --pink-dark:#E07AA0;
+    --pink-light:#FCE0EC;
+    --ink:#3B3324;
+    --white:#FFFDF7;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  html.locked, html.locked body{ overflow:hidden; height:100%; }
+
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Quicksand', sans-serif;
+    font-weight:500;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .pixel{
+    font-family:'Press Start 2P', monospace;
+    line-height:1.5;
+  }
+
+  .signature{ font-family:'Patrick Hand', cursive; }
+
+  img{ max-width:100%; }
+
+  /* ---------- shared bits ---------- */
+  .eyebrow{
+    font-family:'Press Start 2P', monospace;
+    font-size:0.6rem;
+    letter-spacing:1px;
+    color:var(--green-dark);
+    background:var(--green-light);
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:3px;
+    margin-bottom:14px;
+  }
+  .pink-stage .eyebrow{ background:var(--pink-light); color:var(--pink-dark); }
+
+  .section-title{
+    font-size:clamp(1.1rem, 3vw, 1.6rem);
+    color:var(--green-dark);
+    margin:0 0 22px;
+  }
+  .pink-stage .section-title{ color:var(--pink-dark); }
+
+  .pixel-card{
+    background:var(--white);
+    border:3px solid var(--ink);
+    border-radius:10px;
+    box-shadow:7px 7px 0 var(--green-dark);
+    padding:28px;
+  }
+  .pink-stage .pixel-card{ box-shadow:7px 7px 0 var(--pink-dark); }
+
+  .pixel-btn{
+    font-family:'Press Start 2P', monospace;
+    font-size:0.75rem;
+    background:var(--green);
+    color:var(--white);
+    border:3px solid var(--ink);
+    border-radius:6px;
+    padding:14px 22px;
+    cursor:pointer;
+    box-shadow:5px 5px 0 var(--green-dark);
+    transition:transform .08s ease;
+  }
+  .pixel-btn:hover{ transform:translate(-2px,-2px); }
+  .pixel-btn:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--green-dark); }
+  .pixel-btn.pink{ background:var(--pink); box-shadow:5px 5px 0 var(--pink-dark); }
+  .pixel-btn:disabled{ opacity:.45; cursor:default; }
+
+  .blink{ animation:blink 1.4s steps(2) infinite; }
+  @keyframes blink{ 50%{ opacity:.35; } }
+
+  .grass-divider{
+    height:14px;
+    background:var(--green);
+    clip-path:polygon(0 100%,0 0,4% 100%,8% 0,12% 100%,16% 0,20% 100%,24% 0,28% 100%,32% 0,36% 100%,40% 0,44% 100%,48% 0,52% 100%,56% 0,60% 100%,64% 0,68% 100%,72% 0,76% 100%,80% 0,84% 100%,88% 0,92% 100%,96% 0,100% 100%,100% 0);
+  }
+  .pink-stage .grass-divider{ background:var(--pink); }
+
+  .stage{
+    max-width:880px;
+    margin:0 auto;
+    padding:70px 24px 60px;
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .stage.visible{ opacity:1; transform:translateY(0); }
+  .pink-stage{ background:var(--pink-light); }
+  .pink-stage > .grass-divider + *{ }
+
+  /* ---------- cover ---------- */
+  #cover{
+    position:fixed; inset:0; z-index:9999;
+    background:var(--green-dark);
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0, transparent 40%);
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+    transition:opacity .6s ease, visibility .6s ease;
+  }
+  #cover.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+  .cover-card{
+    text-align:center;
+    max-width:380px;
+    background:var(--cream);
+  }
+  .cover-card .eyebrow{ margin-bottom:18px; }
+  .pixel-title{
+    font-size:clamp(1.6rem, 8vw, 2.4rem);
+    color:var(--green-dark);
+    margin:0 0 10px;
+    letter-spacing:2px;
+  }
+  .cover-sub{ margin:0 0 18px; font-weight:600; color:var(--ink); }
+  .cover-art{ font-size:1.8rem; margin-bottom:22px; letter-spacing:10px; }
+  .cover-hint{ margin-top:14px; font-size:0.8rem; color:#7a6f55; }
+
+  /* ---------- progress hud ---------- */
+  .progress-hud{
+    position:fixed; right:14px; bottom:14px; z-index:500;
+    background:var(--white);
+    border:3px solid var(--ink);
+    border-radius:10px;
+    box-shadow:4px 4px 0 var(--green-dark);
+    padding:8px 10px;
+    display:flex; align-items:center; gap:8px;
+    font-size:1.1rem;
+  }
+  .progress-track{ width:70px; height:8px; background:var(--cream2); border-radius:4px; overflow:hidden; border:1px solid var(--ink); }
+  .progress-fill{ height:100%; width:0%; background:var(--green); transition:width .2s ease; }
+
+  /* ---------- countdown ---------- */
+  .countdown-grid{
+    display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin:22px 0 8px;
+  }
+  .count-box{
+    background:var(--white);
+    border:3px solid var(--ink);
+    border-radius:10px;
+    box-shadow:5px 5px 0 var(--green-dark);
+    padding:16px 18px;
+    text-align:center;
+    min-width:78px;
+  }
+  .count-num{ font-family:'Press Start 2P',monospace; font-size:1.5rem; color:var(--green-dark); }
+  .count-label{ font-size:0.7rem; color:#7a6f55; margin-top:6px; letter-spacing:1px; }
+  .countdown-msg{ text-align:center; font-size:1.2rem; font-weight:700; color:var(--pink-dark); }
+
+  /* ---------- proud cards ---------- */
+  .card-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:18px; }
+  .proud-card{
+    background:var(--white); border:3px solid var(--ink); border-radius:10px;
+    box-shadow:5px 5px 0 var(--green-dark); padding:18px;
+  }
+  .proud-card .ic{ font-size:1.6rem; margin-bottom:8px; display:block; }
+  .proud-card h4{ margin:0 0 6px; font-family:'Quicksand'; font-size:1.05rem; font-weight:700; color:var(--green-dark); }
+  .proud-card p{ margin:0; font-size:0.92rem; }
+
+  /* ---------- gallery ---------- */
+  .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .tab-btn{
+    font-family:'Quicksand'; font-weight:700; font-size:0.85rem;
+    background:var(--cream2); border:3px solid var(--ink); border-radius:8px;
+    padding:8px 14px; cursor:pointer;
+  }
+  .tab-btn.active{ background:var(--green); color:var(--white); }
+  .gallery-grid{ display:none; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:14px; }
+  .gallery-grid.active{ display:grid; }
+  .photo-frame{
+    background:var(--white); border:3px solid var(--ink); border-radius:8px;
+    box-shadow:4px 4px 0 var(--green-dark); overflow:hidden; aspect-ratio:1/1;
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .photo-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-frame .photo-fallback{
+    display:none; flex-direction:column; align-items:center; gap:6px;
+    font-size:1.6rem; color:#9a8e6f; text-align:center; padding:10px;
+  }
+  .photo-frame .photo-fallback span{ font-size:0.7rem; font-family:'Quicksand'; }
+  .photo-frame.img-failed img{ display:none; }
+  .photo-frame.img-failed .photo-fallback{ display:flex; }
+
+  /* ---------- appreciate list ---------- */
+  .appreciate-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:16px; }
+  .appreciate-item{
+    background:var(--pink-light); border:3px solid var(--ink); border-radius:10px;
+    box-shadow:5px 5px 0 var(--pink-dark); padding:16px 18px; font-size:0.95rem;
+  }
+  .appreciate-item b{ color:var(--pink-dark); }
+
+  /* ---------- fun facts ---------- */
+  .fact-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:14px; }
+  .fact-box{
+    background:var(--cream2); border:3px solid var(--ink); border-radius:10px;
+    padding:16px; text-align:center; box-shadow:4px 4px 0 var(--green-dark);
+  }
+  .fact-box .ic{ font-size:1.7rem; display:block; margin-bottom:6px; }
+  .fact-box h5{ margin:0 0 4px; font-size:0.85rem; font-family:'Quicksand'; font-weight:700; color:var(--green-dark); }
+  .fact-box p{ margin:0; font-size:0.85rem; }
+
+  /* ---------- quiz ---------- */
+  .quiz-box{ background:var(--white); border:3px solid var(--ink); border-radius:10px; box-shadow:6px 6px 0 var(--green-dark); padding:24px; }
+  .quiz-q{ font-weight:700; margin-bottom:16px; font-size:1.05rem; }
+  .quiz-opts{ display:flex; flex-direction:column; gap:10px; }
+  .quiz-opt{
+    text-align:left; font-family:'Quicksand'; font-weight:600; font-size:0.95rem;
+    background:var(--cream2); border:3px solid var(--ink); border-radius:8px;
+    padding:12px 14px; cursor:pointer;
+  }
+  .quiz-opt.correct{ background:var(--green-light); border-color:var(--green-dark); }
+  .quiz-opt.wrong{ background:#F6C9C9; border-color:#A24545; }
+  .quiz-feedback{ margin-top:14px; font-weight:700; color:var(--green-dark); min-height:1.4em; }
+  .quiz-progress{ font-size:0.8rem; color:#7a6f55; margin-bottom:10px; }
+  .quiz-result{ display:none; text-align:center; }
+  .quiz-result.show{ display:block; }
+  .quiz-live{ display:block; }
+  .quiz-live.hide{ display:none; }
+
+  /* ---------- candles ---------- */
+  .cake-wrap{ text-align:center; }
+  .candles{ display:flex; justify-content:center; gap:26px; margin:26px 0; }
+  .candle{ cursor:pointer; user-select:none; text-align:center; }
+  .candle .flame{ font-size:1.8rem; display:block; transition:opacity .2s; }
+  .candle .stick{ width:14px; height:48px; background:var(--pink); border:2px solid var(--ink); border-radius:3px; margin:2px auto 0; }
+  .candle.blown .flame{ opacity:0; }
+  .candle-hint{ font-size:0.85rem; color:#7a6f55; }
+  .wish-text{ margin-top:18px; font-weight:700; color:var(--pink-dark); display:none; }
+  .wish-text.show{ display:block; }
+
+  /* ---------- confession ---------- */
+  #confession .pixel-card{ background:var(--white); }
+  .confession-text p{ margin:0 0 16px; }
+
+  /* ---------- big letter ---------- */
+  #bigletter .pixel-card{ position:relative; }
+  .letter-body p{ margin:0 0 16px; }
+  .letter-sign{ font-family:'Patrick Hand', cursive; font-size:1.4rem; color:var(--green-dark); margin-top:10px; }
+
+  /* ---------- closing ---------- */
+  .closing-card{ text-align:center; }
+  .closing-card .pixel-title{ font-size:clamp(1.2rem,5vw,1.8rem); }
+
+  /* confetti */
+  .confetti-piece{
+    position:fixed; top:-10px; width:8px; height:8px; z-index:10000; pointer-events:none;
+    border-radius:1px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ============ COVER / TITLE SCREEN ============ -->
+<div id="cover">
+  <div class="cover-card pixel-card">
+    <p class="eyebrow">A QUEST FOR</p>
+    <h1 class="pixel-title">NAY</h1>
+    <p class="cover-sub">dibikinin sama Iyo, khusus buat kamu 💚</p>
+    <div class="cover-art">🌿 🎂 🌸</div>
+    <button id="startBtn" class="pixel-btn blink">▶ START</button>
+    <p class="cover-hint">(klik buat mulai quest-nya)</p>
+  </div>
+</div>
+
+<!-- ============ PROGRESS HUD ============ -->
+<div class="progress-hud">
+  <span id="progressEmoji">🌱</span>
+  <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+</div>
+
+<main id="main">
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section class="stage" id="countdown-section">
+    <div class="grass-divider"></div>
+    <p class="eyebrow">STAGE 01 · THE COUNTDOWN</p>
+    <h2 class="section-title">Menuju 19 Juni...</h2>
+    <p>Nay Faiza Labiba, lahir 19 Juni 2004. Dan sebentar lagi, dunia bakal punya satu hari spesial lagi.</p>
+    <div id="countdownLive" class="quiz-live">
+      <div class="countdown-grid">
+        <div class="count-box"><div class="count-num" id="cd-days">--</div><div class="count-label">HARI</div></div>
+        <div class="count-box"><div class="count-num" id="cd-hours">--</div><div class="count-label">JAM</div></div>
+        <div class="count-box"><div class="count-num" id="cd-mins">--</div><div class="count-label">MENIT</div></div>
+        <div class="count-box"><div class="count-num" id="cd-secs">--</div><div class="count-label">DETIK</div></div>
+      </div>
+    </div>
+    <p id="countdownMsg" class="countdown-msg" style="display:none;"></p>
+  </section>
+
+  <!-- ============ INTRO ============ -->
+  <section class="stage" id="intro">
+    <div class="grass-divider"></div>
+    <p class="eyebrow">STAGE 02 · BUKA SURAT</p>
+    <h2 class="section-title">Hai, Nay.</h2>
+    <div class="pixel-card">
+      <p>Kalau kamu baca ini sambil bingung "ini apaan sih" — santai, ini cuma quest kecil yang aku bikin khusus buat ulang tahun kamu tahun ini.</p>
+      <p>Nggak usah buru-buru. Scroll aja pelan-pelan, anggap kayak lagi jalan santai di farm kita berdua. Ada beberapa stage, ada quiz receh, ada foto-foto jadul yang bikin pengen ketawa sendiri, dan di ujungnya ada surat panjang dariku.</p>
+      <p><b>Selamat ulang tahun, sobak. 💚</b></p>
+    </div>
+  </section>
+
+  <!-- ============ PROUD OF ============ -->
+  <section class="stage" id="proud">
+    <div class="grass-divider"></div>
+    <p class="eyebrow">STAGE 03 · LEVEL UP</p>
+    <h2 class="section-title">Hal-hal yang harus kamu banggain dari diri kamu sendiri</h2>
+    <p>(in case kamu lupa, atau lagi capek dan butuh diinget-inget.)</p>
+    <div class="card-grid">
+      <div class="proud-card">
+        <span class="ic">🎓📄</span>
+        <h4>Paper kamu, published.</h4>
+        <p>Paper kamu di-publish di jurnal internasional. Itu bukan hal kecil, Nay. Itu hasil kerja keras yang nggak semua orang bisa capai.</p>
+      </div>
+      <div class="proud-card">
+        <span class="ic">✈️🇯🇵</span>
+        <h4>Magang di Jepang.</h4>
+        <p>Sekarang lagi magang di airport, di Jepang pula. Hidup "main character energy" beneran, bukan cuma caption Instagram.</p>
+      </div>
+      <div class="proud-card">
+        <span class="ic">🧠</span>
+        <h4>Strategis tapi tetap hangat.</h4>
+        <p>INTJ yang kelihatan tenang dari luar, tapi peduli banget sama orang-orang di sekitarnya. Itu kombinasi yang nggak semua orang punya.</p>
+      </div>
+      <div class="proud-card">
+        <span class="ic">🌱</span>
+        <h4>Terus berkembang.</h4>
+        <p>Dari anak SD yang nonton Diabolik Lovers, jadi orang yang sekarang lagi bikin namanya sendiri. Aku nonton itu dari dekat, dan itu keren banget.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="stage" id="gallery">
+    <div class="grass-divider"></div>
+    <p class="eyebrow">STAGE 04 · LORONG MEMORI</p>
+    <h2 class="section-title">Album Sobak</h2>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="dulu">Sobak Dulu</button>
+      <button class="tab-btn" data-tab="now">Sobak Sekarang</button>
+      <button class="tab-btn" data-tab="nay">Just Nay</button>
+      <button class="tab-btn" data-tab="us">Aku &amp; Kamu</button>
+    </div>
+
+    <div class="gallery-grid active" data-grid="dulu">
+      <div class="photo-frame"><img data-drive-id="1VLouKh70qDW4dIYXkpsmKzooIOQ_3yGp" data-w="700" alt="Sobak dulu 1"><div class="photo-fallback">📷<span>foto ini malu nongol</span></div></div>
+      <div class="photo-frame"><img data-drive-id="1JLPBFKXY4h8E5MqOjYzbPuvu8UQx3R83" data-w="700" alt="Sobak dulu 2"><div class="photo-fallback">📷<span>foto ini malu nongol</span></div></div>
+      <div class="photo-frame"><img data-drive-id="1oOaLx4RQ31TW94r12xtxd17iSqcFp5U4" data-w="700" alt="Sobak dulu 3"><div class="photo-fallback">📷<span>foto ini malu nongol</span></div></div>
+    </div>
+
+    <div class="gallery-grid" data-grid="now">
+      <div class="photo-frame"><img data-drive-id="1grZ7LOqBtJ-H2vCSnO9riQP4BGkMyHNT" data-w="700" alt="Sobak sekarang 1"><div class="photo-fallback">📷<span>foto ini malu nongol</span></div></div>
+      <div class="photo-frame"><img data-drive-id="1LR3q8EROgPcStFRgcJqePnpPqLMHzB6r" data-w="700" alt="Sobak sekarang 2"><div class="photo-fallback">📷<span>foto ini malu nongol</span></div></div>
+      <div class="photo-frame"><img data-drive-id="1xgJyLchEDLj1wGWMVNJJhN6UVJCs-Sz-" data-w="700" alt="Sobak sekarang 3"><div class="photo-fallback">📷<span>foto ini malu nongol</span></div></div>
+    </div>
+
+    <div class="gallery-grid" data-grid="nay">
+      <div class="photo-frame"><img data-drive-id="1r9VlPd7hAVHIpMsUvHmwMzz30ImS-rHC" data-w="700" alt="Nay 1"><div class="photo-fallback">📷<span>foto ini malu nongol</span></div></div>
+      <div class="photo-frame"><img data-drive-id="1Q1KlZCd8XCU7hLY3g44dVPPfeRSRjOnB" data-w="700" alt="Nay 2"><div class="photo-fallback">📷<span>foto ini malu nongol</span></div></div>
+      <div class="photo-frame"><img data-drive-id="1NRsTIG_zrs83tE13f10c9icDCUa3NYaS" data-w="700" alt="Nay 3"><div class="photo-fallback">📷<span>foto ini malu nongol</span></div></div>
+    </div>
+
+    <div class="gallery-grid" data-grid="us">
+      <div class="photo-frame"><img data-drive-id="11FRNZ33sHvDOyUpIPC2YnRlugZcpnKwL" data-w="700" alt="Iyo dan Nay dulu 1"><div class="photo-fallback">📷<span>foto ini malu nongol</span></div></div>
+      <div class="photo-frame"><img data-drive-id="1h5DEVhUO0SWmRlZ9NYiumL5q_yykDFKN" data-w="700" alt="Iyo dan Nay dulu 2"><div class="photo-fallback">📷<span>foto ini malu nongol</span></div></div>
+    </div>
+  </section>
+
+  <!-- ============ APPRECIATE ============ -->
+  <section class="stage pink-stage" id="appreciate">
+    <div class="grass-divider"></div>
+    <p class="eyebrow">STAGE 05 · BONUS POINTS</p>
+    <h2 class="section-title">Hal-hal yang aku suka (dan kagumi) dari kamu</h2>
+    <div class="appreciate-grid">
+      <div class="appreciate-item"><b>Cantik</b> — luar dalam. Ini bonus aja, tapi tetep harus disebut.</div>
+      <div class="appreciate-item"><b>Sabar banget</b> — termasuk sabar sama aku, yang kadang nggak gampang.</div>
+      <div class="appreciate-item"><b>Inget hal-hal kecil</b> — hal yang orang lain aja udah lupa, kamu masih simpen.</div>
+      <div class="appreciate-item">Kalau aku bilang aku sakit, <b>besoknya pasti nanya "udah mendingan belum?"</b> — kecil, tapi artinya gede banget buat aku.</div>
+      <div class="appreciate-item">Chat tiap hari, <b>walau cuma "udah makan?"</b> — itu salah satu bagian favorit aku setiap hari.</div>
+      <div class="appreciate-item">Pendengar yang baik, dan selalu kasih perspektif yang <b>make sense.</b></div>
+    </div>
+  </section>
+
+  <!-- ============ FUN FACTS ============ -->
+  <section class="stage" id="funfacts">
+    <div class="grass-divider"></div>
+    <p class="eyebrow">STAGE 06 · CHARACTER STATS</p>
+    <h2 class="section-title">Nay, dalam beberapa fakta receh</h2>
+    <div class="fact-grid">
+      <div class="fact-box"><span class="ic">💚</span><h5>Warna favorit</h5><p>Hijau, tentu saja.</p></div>
+      <div class="fact-box"><span class="ic">🧩</span><h5>MBTI</h5><p>INTJ — strategist, tapi softie buat orang deket.</p></div>
+      <div class="fact-box"><span class="ic">😏</span><h5>Taste cowok</h5><p>Leon S. Kennedy &amp; Rafayel. Konsisten banget: tampan, sedikit berbahaya.</p></div>
+      <div class="fact-box"><span class="ic">📺</span><h5>Anime yang mulai semuanya</h5><p>Diabolik Lovers, sejak kelas 6 SD. The origin story kita.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="stage" id="quiz">
+    <div class="grass-divider"></div>
+    <p class="eyebrow">STAGE 07 · BOSS BATTLE</p>
+    <h2 class="section-title">Quiz: Seberapa kenal Nay sama Iyo?</h2>
+    <div class="quiz-box">
+      <div id="quizLive" class="quiz-live">
+        <p class="quiz-progress" id="quizProgress">Soal 1 / 5</p>
+        <p class="quiz-q" id="quizQ"></p>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <p class="quiz-feedback" id="quizFeedback"></p>
+        <button class="pixel-btn" id="quizNextBtn" style="display:none; margin-top:10px;">LANJUT ▶</button>
+      </div>
+      <div id="quizResult" class="quiz-result">
+        <p style="font-size:1.1rem;">Skor kamu: <b id="quizScore">0/5</b></p>
+        <p>Tapi beneran, skor real kamu adalah: <b>best friend paling dicintai sepanjang masa. 💚</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CANDLES ============ -->
+  <section class="stage" id="candles">
+    <div class="grass-divider"></div>
+    <p class="eyebrow">STAGE 08 · MAKE A WISH</p>
+    <h2 class="section-title">Tiup lilinnya 🎂</h2>
+    <div class="cake-wrap">
+      <p class="candle-hint">Klik tiap lilin buat niup, terus bikin wish.</p>
+      <div class="candles" id="candleRow">
+        <div class="candle" data-idx="1"><span class="flame">🔥</span><div class="stick"></div></div>
+        <div class="candle" data-idx="2"><span class="flame">🔥</span><div class="stick"></div></div>
+        <div class="candle" data-idx="3"><span class="flame">🔥</span><div class="stick"></div></div>
+      </div>
+      <p class="wish-text" id="wishText">Semoga semua wish kamu — soal Jepang, soal karir, soal hidup kamu kedepannya — semuanya terwujud, Nay. 🌿✨</p>
+    </div>
+  </section>
+
+  <!-- ============ CONFESSION ============ -->
+  <section class="stage pink-stage" id="confession">
+    <div class="grass-divider"></div>
+    <p class="eyebrow">STAGE 09 · BEFORE WE CONTINUE</p>
+    <h2 class="section-title">Sebelum lanjut, ada yang mau aku bilang.</h2>
+    <div class="pixel-card confession-text">
+      <p>Sorry, ya. Sorry kalau aku belum jadi teman yang sebaik yang kamu kasih ke aku selama ini.</p>
+      <p>Tapi satu hal yang nggak pernah berubah dan nggak akan berubah: <b>aku sayang banget sama kamu.</b> I love you, Nay. Aku ngangenin kamu, beneran. Dan aku udah nggak sabar ketemu kamu lagi bulan September nanti. 💚</p>
+    </div>
+  </section>
+
+  <!-- ============ BIG LETTER ============ -->
+  <section class="stage" id="bigletter">
+    <div class="grass-divider"></div>
+    <p class="eyebrow">STAGE 10 · THE LETTER</p>
+    <h2 class="section-title">Surat panjang dari Iyo</h2>
+    <div class="pixel-card letter-body">
+      <p>Nay,</p>
+      <p>22 tahun. Gila ya udah segini lama kita kenal — dari anak SD kelas 6 yang nonton Diabolik Lovers bareng (iya, aku masih ingat banget gimana serunya waktu itu, walau sekarang agak malu juga kalau diingat-ingat 😆), sampai sekarang kita udah sama-sama kuliah, punya jalan masing-masing, tapi somehow masih tetap sobak.</p>
+      <p>Aku mau bilang dulu: sorry. Sorry kalau aku belum jadi teman yang sebaik yang kamu kasih ke aku. Kamu tipe orang yang inget hal-hal kecil yang orang lain aja udah lupa, yang kalau aku bilang sakit, besoknya pasti chat nanya "udah mendingan belum?" — hal kecil yang sebenernya artinya gede banget buat aku. Kamu sabar, kamu baik, kamu cantik (ini bonus, tapi tetep harus disebut), dan kamu salah satu orang paling tulus yang aku kenal. Aku ngerasa belum selalu bisa balikin effort itu sebesar yang kamu kasih, dan itu aku akuin.</p>
+      <p>Tapi satu hal yang nggak pernah berubah: aku sayang banget sama kamu. I love you, Nay — as a best friend, sebagai orang yang udah aku anggap kayak keluarga sendiri. Aku ngangenin kamu, beneran. Chat harian kita tetep jadi salah satu bagian favorit aku setiap hari, walau cuma nanya udah makan apa belum atau cerita random nggak penting.</p>
+      <p>Aku juga mau bilang: aku bangga banget sama kamu. Paper kamu di-publish di jurnal internasional itu bukan hal kecil — itu hasil kerja keras yang nggak semua orang bisa capai di umur segini. Dan sekarang kamu magang di Jepang, di airport pula, ngerjain hal-hal yang dulu cuma kita omongin pas masih anak SD yang nggak kebayang gimana rasanya kerja di luar negeri. Kamu beneran lagi level up, dan aku seneng banget bisa nonton itu dari jauh, walau jauhnya kerasa banget sekarang.</p>
+      <p>September nanti pas kamu balik, aku udah nggak sabar. Beneran. Udah dicatat di kalender, dihitung-hitung walau masih jauh. Aku pengen denger semua cerita kamu langsung — soal Jepang, soal kerjaan, soal hal-hal random yang nggak bisa diceritain lewat chat doang.</p>
+      <p>Selamat ulang tahun, Nay. Semoga tahun ini sebaik dan se-keren pencapaian-pencapaian kamu kemarin. Makasih udah jadi sobak aku, dari kelas 6 SD sampai sekarang, dan semoga seterusnya.</p>
+      <p class="letter-sign">Dari, Iyo — sobak kamu yang masih dan akan terus belajar buat jadi sebaik kamu ke aku. 💚</p>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="stage" id="closing">
+    <div class="grass-divider"></div>
+    <p class="eyebrow">STAGE 11 · QUEST COMPLETE</p>
+    <div class="pixel-card closing-card">
+      <h2 class="pixel-title">🎉 SELAMAT ULANG TAHUN 🎉</h2>
+      <p>Makasih udah mainin quest kecil ini, Nay. Semoga 22 tahun ini jadi salah satu tahun terbaik kamu.</p>
+      <p class="letter-sign">With love, Iyo 💚🌿</p>
+      <button class="pixel-btn pink" id="replayBtn" style="margin-top:14px;">↺ MAIN LAGI</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // ---------- cover gate ----------
+  document.documentElement.classList.add('locked');
+  const cover = document.getElementById('cover');
+  const startBtn = document.getElementById('startBtn');
+  startBtn.addEventListener('click', () => {
+    cover.classList.add('hide');
+    document.documentElement.classList.remove('locked');
+    setTimeout(() => {
+      document.getElementById('countdown-section').scrollIntoView({ behavior:'smooth' });
+    }, 300);
+  });
+  document.getElementById('replayBtn').addEventListener('click', () => {
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  // ---------- scroll reveal ----------
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.stage').forEach(s => revealObserver.observe(s));
+
+  // ---------- progress hud ----------
+  const progressFill = document.getElementById('progressFill');
+  const progressEmoji = document.getElementById('progressEmoji');
+  const stages = ['🌱','🌿','🌳','🌸'];
+  function updateProgress(){
+    const max = document.body.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    progressFill.style.width = pct + '%';
+    const stageIdx = Math.min(stages.length - 1, Math.floor((pct / 100) * stages.length));
+    progressEmoji.textContent = stages[stageIdx];
+  }
+  window.addEventListener('scroll', updateProgress);
+  updateProgress();
+
+  // ---------- image fallback for google drive ----------
+  function setupImg(img){
+    const id = img.dataset.driveId;
+    const w = img.dataset.w || 800;
+    const urls = [
+      `https://lh3.googleusercontent.com/d/${id}=w${w}`,
+      `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`
+    ];
+    let attempt = 0;
+    function tryNext(){
+      if (attempt < urls.length){
+        img.src = urls[attempt];
+        attempt++;
+      } else {
+        img.closest('.photo-frame').classList.add('img-failed');
+      }
+    }
+    img.addEventListener('error', tryNext);
+    tryNext();
+  }
+  document.querySelectorAll('img[data-drive-id]').forEach(setupImg);
+
+  // ---------- gallery tabs ----------
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.gallery-grid').forEach(g => g.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`.gallery-grid[data-grid="${btn.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // ---------- countdown ----------
+  const targetTime = new Date('2026-06-19T00:00:00+07:00').getTime();
+  const dayMs = 86400000;
+  function updateCountdown(){
+    const now = Date.now();
+    const diff = targetTime - now;
+    const liveEl = document.getElementById('countdownLive');
+    const msgEl = document.getElementById('countdownMsg');
+    if (diff > 0){
+      liveEl.style.display = 'block';
+      msgEl.style.display = 'none';
+      const d = Math.floor(diff / dayMs);
+      const h = Math.floor((diff % dayMs) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = d;
+      document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+    } else if (diff <= 0 && diff > -dayMs){
+      liveEl.style.display = 'none';
+      msgEl.style.display = 'block';
+      msgEl.textContent = '🎉 HARI INI ULANG TAHUN NAY! SELAMAT ULANG TAHUN! 🎂💚';
+    } else {
+      liveEl.style.display = 'none';
+      msgEl.style.display = 'block';
+      msgEl.textContent = '🎈 Happy belated birthday, Nay! 💚';
+    }
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ---------- quiz ----------
+  const quizData = [
+    {
+      q: "Siapa sahabat Iyo dari SD kelas 6?",
+      opts: ["Udin", "Caleb", "Nay"],
+      correct: 2,
+      note: "Yap, dari SD kelas 6, sampai sekarang. 💚"
+    },
+    {
+      q: "Siapa yang Iyo bangga banget sama dia?",
+      opts: ["Prabowo", "Jokowi", "Nay"],
+      correct: 2,
+      note: "Paper internasional, magang di Jepang — ya jelas Nay."
+    },
+    {
+      q: "Warna favorit Nay apa?",
+      opts: ["Pink", "Hijau", "Biru"],
+      correct: 1,
+      note: "Hijau, selalu hijau."
+    },
+    {
+      q: "Anime yang bikin Iyo &amp; Nay deket banget sejak SD?",
+      opts: ["Diabolik Lovers", "Naruto", "One Piece"],
+      correct: 0,
+      note: "Diabolik Lovers, the origin story kita."
+    },
+    {
+      q: "Nay lagi ngapain sekarang di Jepang?",
+      opts: ["Sekolah di Bandung", "Magang di airport", "Kerja kantoran biasa"],
+      correct: 1,
+      note: "Magang di airport, super cool."
+    }
+  ];
+  let quizIdx = 0;
+  let quizScore = 0;
+  const quizQEl = document.getElementById('quizQ');
+  const quizOptsEl = document.getElementById('quizOpts');
+  const quizFeedbackEl = document.getElementById('quizFeedback');
+  const quizNextBtn = document.getElementById('quizNextBtn');
+  const quizProgressEl = document.getElementById('quizProgress');
+
+  function renderQuiz(){
+    const item = quizData[quizIdx];
+    quizProgressEl.textContent = `Soal ${quizIdx + 1} / ${quizData.length}`;
+    quizQEl.innerHTML = item.q;
+    quizOptsEl.innerHTML = '';
+    quizFeedbackEl.textContent = '';
+    quizNextBtn.style.display = 'none';
+    item.opts.forEach((opt, i) => {
+      const b = document.createElement('button');
+      b.className = 'quiz-opt';
+      b.textContent = opt;
+      b.addEventListener('click', () => answerQuiz(i));
+      quizOptsEl.appendChild(b);
+    });
+  }
+
+  function answerQuiz(i){
+    const item = quizData[quizIdx];
+    const buttons = quizOptsEl.querySelectorAll('.quiz-opt');
+    buttons.forEach(b => b.disabled = true);
+    buttons[item.correct].classList.add('correct');
+    if (i === item.correct){
+      quizScore++;
+      quizFeedbackEl.textContent = 'Bener! 🎉 ' + item.note;
+    } else {
+      buttons[i].classList.add('wrong');
+      quizFeedbackEl.textContent = 'Eh, bukan itu — tapi gapapa, I still love you. 😆 ' + item.note;
+    }
+    quizNextBtn.style.display = 'inline-block';
+  }
+
+  quizNextBtn.addEventListener('click', () => {
+    quizIdx++;
+    if (quizIdx < quizData.length){
+      renderQuiz();
+    } else {
+      document.getElementById('quizLive').classList.add('hide');
+      document.getElementById('quizResult').classList.add('show');
+      document.getElementById('quizScore').textContent = `${quizScore}/${quizData.length}`;
+    }
+  });
+  renderQuiz();
+
+  // ---------- candles ----------
+  const candles = document.querySelectorAll('.candle');
+  const wishText = document.getElementById('wishText');
+  function launchConfetti(){
+    const colors = ['#74A87F','#F6A8C9','#F3E3C0','#3F6B4A','#E07AA0'];
+    for (let i = 0; i < 50; i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.opacity = '1';
+      piece.style.transform = `rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(piece);
+      const duration = 1800 + Math.random() * 1200;
+      const startTime = performance.now();
+      const drift = (Math.random() - 0.5) * 120;
+      function animate(t){
+        const elapsed = t - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        piece.style.top = (progress * (window.innerHeight + 20)) + 'px';
+        piece.style.left = `calc(${piece.style.left} + ${drift * progress}px)`;
+        piece.style.opacity = String(1 - progress);
+        if (progress < 1){ requestAnimationFrame(animate); } else { piece.remove(); }
+      }
+      requestAnimationFrame(animate);
+    }
+  }
+  candles.forEach(c => {
+    c.addEventListener('click', () => {
+      c.classList.add('blown');
+      const allBlown = [...candles].every(x => x.classList.contains('blown'));
+      if (allBlown){
+        wishText.classList.add('show');
+        launchConfetti();
+      }
+    });
+  });
+
+  // confetti on reaching closing section
+  const closingObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        launchConfetti();
+        closingObserver.disconnect();
+      }
+    });
+  }, { threshold:0.5 });
+  closingObserver.observe(document.getElementById('closing'));
+</script>
+</body>
+</html>
